@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jersey Junction - Authentic, vintage, and classic football jerseys. Curated retro kits and customized jersey printing with absolute premium quality.">
+  <title>JERSEY JUNCTION | Premium Football Jersey E-Commerce & Customizer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- App JS -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Premium Glassmorphic Navigation Bar -->
+  <header class="navbar-header" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-link">
+        <span class="logo-accent">JERSEY</span>JUNCTION
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#customizer" class="nav-link">Customizer</a>
+        <a href="#about" class="nav-link">Our Story</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search kits...">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        
+        <button class="cart-trigger-btn" id="cart-toggle-btn" aria-label="Shopping Cart">
+          <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="cart-badge-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Video Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-video-wrapper">
+      <video autoplay muted playsinline class="hero-video-media" id="hero-video">
+        <source src="asset/Wardrobe_with_hanging_jerseys_202605300629.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="hero-center-cta">
+      <a href="#shop" class="btn btn-primary shop-now-hero-btn">Shop Now</a>
+    </div>
+
+    <!-- Contact Cover overlaying watermark -->
+    <div class="hero-contact-cover">
+      <a href="#about" class="hero-contact-btn" aria-label="Contact Us">
+        <svg class="contact-icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        <span>Contact Us</span>
+      </a>
+    </div>
+
+    <a href="#shop" class="hero-scroll-indicator" aria-label="Scroll to shop section">
+      <div class="scroll-mouse-wheel"></div>
+      <span>SCROLL DOWN</span>
+    </a>
+  </section>
+
+  <main>
+    <!-- Shop Section -->
+    <section class="shop-section" id="shop">
+      <div class="section-container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">THE ARCHIVE</h2>
+            <p class="section-subtitle">Browse through rare club and international garments</p>
+          </div>
+          
+          <!-- Filter & Sorting Bar -->
+          <div class="filter-controls-row">
+            <div class="category-filters-container" id="category-filters">
+              <button class="filter-btn active" data-category="all">All Kits</button>
+              <button class="filter-btn" data-category="club">Club</button>
+              <button class="filter-btn" data-category="international">International</button>
+              <button class="filter-btn" data-category="retro">Retro Classics</button>
+              <button class="filter-btn" data-category="new">Recent Drops</button>
+            </div>
+            
+            <div class="sort-selector-wrapper">
+              <label for="sort-select" class="visually-hidden">Sort products</label>
+              <select id="sort-select" class="sort-dropdown">
+                <option value="default">Sort by: Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="condition">Best Condition</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="product-grid" id="product-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Jersey Live Customizer Section -->
+    <section class="customizer-section" id="customizer">
+      <div class="section-container">
+        <div class="section-header center">
+          <h2 class="section-title">KIT CUSTOMIZER</h2>
+          <p class="section-subtitle">Create your custom retro kit with archival font styling</p>
+        </div>
+
+        <div class="customizer-grid-wrapper">
+          
+          <!-- Control Panel (Left Card) -->
+          <div class="customizer-panel-card">
+            <h3 class="panel-section-title">Configure Your Jersey</h3>
+            
+            <!-- Step 1: Select Kit Template -->
+            <div class="control-group">
+              <label class="control-label">Select Jersey Base</label>
+              <div class="kit-picker-grid" id="customizer-base-picker">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Step 2: Name Input -->
+            <div class="control-group">
+              <label for="custom-name" class="control-label">Player Name</label>
+              <input type="text" id="custom-name" class="customizer-input" placeholder="e.g., RONALDINHO" maxlength="12" value="RONALDINHO">
+              <small class="helper-text">Uppercase only. Maximum 12 characters.</small>
+            </div>
+
+            <!-- Step 3: Number Input -->
+            <div class="control-group">
+              <label for="custom-number" class="control-label">Squad Number</label>
+              <input type="text" id="custom-number" class="customizer-input" placeholder="10" maxlength="2" value="10">
+              <small class="helper-text">Maximum 2 digits.</small>
+            </div>
+
+            <!-- Step 4: Font & Color Style -->
+            <div class="control-row">
+              <div class="control-group half">
+                <label for="custom-font-style" class="control-label">Font Era</label>
+                <select id="custom-font-style" class="customizer-input select">
+                  <option value="retro-serif">90s Curved Serif</option>
+                  <option value="modern-sans">Modern Athletic Sans</option>
+                  <option value="block-shadow">Classic Block Shadow</option>
+                </select>
+              </div>
+
+              <div class="control-group half">
+                <label class="control-label">Printing Color</label>
+                <div class="color-palette-picker" id="customizer-color-picker">
+                  <button class="color-choice-btn active" data-color="#ffffff" style="background-color: #ffffff;" aria-label="White printing"></button>
+                  <button class="color-choice-btn" data-color="#0a0a0c" style="background-color: #0a0a0c; border: 1px solid rgba(255,255,255,0.2);" aria-label="Black printing"></button>
+                  <button class="color-choice-btn" data-color="#ffd700" style="background-color: #ffd700;" aria-label="Gold printing"></button>
+                  <button class="color-choice-btn" data-color="#e30613" style="background-color: #e30613;" aria-label="Red printing"></button>
+                  <button class="color-choice-btn" data-color="#002d62" style="background-color: #002d62;" aria-label="Navy printing"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5: Size Selection -->
+            <div class="control-group">
+              <label class="control-label">Select Fit</label>
+              <div class="size-picker-row" id="customizer-size-picker">
+                <button class="size-btn" data-size="S">S</button>
+                <button class="size-btn" data-size="M">M</button>
+                <button class="size-btn active" data-size="L">L</button>
+                <button class="size-btn" data-size="XL">XL</button>
+                <button class="size-btn" data-size="XXL">XXL</button>
+              </div>
+            </div>
+
+            <!-- Pricing and Action -->
+            <div class="customizer-action-box">
+              <div class="price-display">
+                <span class="price-label">Custom Jersey Price</span>
+                <span class="price-val" id="customizer-price">$89.99</span>
+              </div>
+              <button class="btn btn-primary full-width" id="add-custom-to-cart-btn">
+                Add Customized Kit to Bag
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview Screen (Right Card) -->
+          <div class="customizer-preview-container">
+            <div class="preview-stage-ambient"></div>
+            
+            <div class="jersey-mockup-wrapper" id="jersey-mockup-card">
+              <!-- Back view of jersey container -->
+              <div class="jersey-mockup-back" id="jersey-back-canvas">
+                
+                <!-- Jersey Texture overlays -->
+                <div class="jersey-base-color" id="jersey-base-fill"></div>
+                <div class="jersey-stripe-texture" id="jersey-stripes"></div>
+                <div class="jersey-neck-and-sleeve-trim" id="jersey-trims"></div>
+                <div class="jersey-crease-overlay"></div>
+                
+                <!-- Dynamic Player Text Details -->
+                <div class="jersey-player-name-wrapper">
+                  <div class="jersey-player-name" id="jersey-preview-name">RONALDINHO</div>
+                </div>
+                
+                <div class="jersey-player-number-wrapper">
+                  <div class="jersey-player-number" id="jersey-preview-number">10</div>
+                </div>
+
+                <!-- Customizer authentic badge -->
+                <div class="jersey-badge-stamp">AUTHENTIC VINTAGE</div>
+              </div>
+            </div>
+            
+            <p class="preview-card-caption">Interact with your design. Hover to rotate details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="about-content-card">
+            <h2 class="section-title">THE BEAUTIFUL GAME'S LEGACY</h2>
+            <p class="about-lead">We believe football jerseys aren't just athletic gear—they are wearable pieces of history, canvases representing dramatic matches, raw emotion, and artistic designs.</p>
+            <p class="about-text">At Jersey Junction, we carefully source authentic archive garments from all over the world. Every shirt is thoroughly cleaned, analyzed by our authentication experts, and graded before listing. From 90s oversized collars to vibrant late-80s graphics, wear the nostalgia of football's golden eras.</p>
+            
+            <div class="grading-features">
+              <div class="grade-item">
+                <div class="grade-badge">10/10</div>
+                <div class="grade-info">
+                  <h4>Deadstock / Mint</h4>
+                  <p>Brand new with tags, unworn archive item.</p>
+                </div>
+              </div>
+              <div class="grade-item">
+                <div class="grade-badge">9/10</div>
+                <div class="grade-info">
+                  <h4>Excellent Condition</h4>
+                  <p>In pristine condition, no pulled threads or fading.</p>
+                </div>
+              </div>
+              <div class="grade-item">
+                <div class="grade-badge">8/10</div>
+                <div class="grade-info">
+                  <h4>Very Good Condition</h4>
+                  <p>Minor wear, authentic character from the era.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="about-visual-card">
+            <div class="about-visual-overlay"></div>
+            <div class="about-stat-box">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Authentic Garments Guarantee</span>
+            </div>
+            <div class="about-stat-box">
+              <span class="stat-number">15k+</span>
+              <span class="stat-label">Happy Collectors Globally</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Newsletter Signup -->
+    <section class="newsletter-section">
+      <div class="newsletter-overlay-glow"></div>
+      <div class="section-container small">
+        <div class="newsletter-content">
+          <h2>JOIN THE COLLECTORS CLUB</h2>
+          <p>Get instant email alerts when rare retro shirts are dropped. Exclusive access to limited vintage kits.</p>
+          <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to the Collectors Club! Early drop alerts will be sent here.'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email Address">
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrapper">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-brand-column">
+          <a href="#" class="nav-logo">
+            <span class="logo-accent">JERSEY</span>JUNCTION
+          </a>
+          <p class="footer-brand-desc">Curating authentic retro football garments and vintage football culture since 2018.</p>
+          <div class="social-icons">
+            <!-- Mock Social Icons -->
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Twitter">TW</a>
+            <a href="#" aria-label="TikTok">TK</a>
+            <a href="#" aria-label="Facebook">FB</a>
+          </div>
+        </div>
+        
+        <div class="footer-links-column">
+          <h4>SHOP ARCHIVE</h4>
+          <ul>
+            <li><a href="#shop">All Football Jerseys</a></li>
+            <li><a href="#shop">Retro Club Jerseys</a></li>
+            <li><a href="#shop">Classic National Jerseys</a></li>
+            <li><a href="#customizer">Custom Kit Printing</a></li>
+            <li><a href="#shop">Recent drops</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-column">
+          <h4>CUSTOMER HELP</h4>
+          <ul>
+            <li><a href="#">Size Guides</a></li>
+            <li><a href="#">Garment Care Instructions</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Condition Grading Chart</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-copyright-row">
+        <p>&copy; 2026 Jersey Junction Ltd. All rights reserved. All club names and trademarks are property of their respective owners.</p>
+        <div class="footer-sub-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Slide-Out Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer-aside" id="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h3>YOUR BAG (<span id="cart-header-count">0</span>)</h3>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Shopping Bag">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Cart Items Scrollable Content -->
+    <div class="cart-drawer-content" id="cart-items-container">
+      <!-- Injected dynamically via app.js -->
+    </div>
+    
+    <!-- Cart Footer Details -->
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-line delivery">
+        <span>Delivery (Tracked Courier)</span>
+        <span class="delivery-highlight">FREE</span>
+      </div>
+      <p class="cart-disclaimer">Taxes and customs calculated at checkout.</p>
+      
+      <button class="btn btn-primary full-width checkout-btn" id="checkout-btn">
+        Proceed to Secure Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Interactive Simulated Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal-backdrop">
+    <div class="checkout-modal-card" id="checkout-modal">
+      <button class="modal-close-btn" id="checkout-close-btn" aria-label="Close Checkout Window">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      
+      <!-- Checkout Steps Container -->
+      <div class="checkout-flow-container">
+        <!-- Sidebar Navigation Progress -->
+        <div class="checkout-progress-sidebar">
+          <h3>SECURE CHECKOUT</h3>
+          <ul class="progress-steps-list">
+            <li class="step-indicator active" id="step-ind-1">
+              <span class="step-num">1</span> Shipping Details
+            </li>
+            <li class="step-indicator" id="step-ind-2">
+              <span class="step-num">2</span> Payment Method
+            </li>
+            <li class="step-indicator" id="step-ind-3">
+              <span class="step-num">3</span> Success
+            </li>
+          </ul>
+          <div class="order-summary-mini">
+            <h4>ORDER SUMMARY</h4>
+            <div id="mini-summary-items"></div>
+            <div class="mini-summary-total">
+              <span>Total:</span>
+              <span id="mini-summary-total-val">$0.00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step Panels (Form) -->
+        <div class="checkout-form-panels">
+          
+          <!-- Step 1: Shipping Form -->
+          <div class="checkout-step-panel active" id="checkout-step-1">
+            <h3>Shipping Address</h3>
+            <form id="shipping-form" class="checkout-form-grid" onsubmit="event.preventDefault();">
+              <div class="form-field full">
+                <label for="shipping-name" class="form-label">Full Name</label>
+                <input type="text" id="shipping-name" class="checkout-input" required>
+              </div>
+              <div class="form-field full">
+                <label for="shipping-address" class="form-label">Address Line 1</label>
+                <input type="text" id="shipping-address" class="checkout-input" required>
+              </div>
+              <div class="form-field half">
+                <label for="shipping-city" class="form-label">City</label>
+                <input type="text" id="shipping-city" class="checkout-input" required>
+              </div>
+              <div class="form-field half">
+                <label for="shipping-zip" class="form-label">ZIP / Postal Code</label>
+                <input type="text" id="shipping-zip" class="checkout-input" required>
+              </div>
+              <div class="form-field full">
+                <label for="shipping-country" class="form-label">Country</label>
+                <select id="shipping-country" class="checkout-input select">
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="IT">Italy</option>
+                  <option value="BR">Brazil</option>
+                  <option value="JP">Japan</option>
+                  <option value="FR">France</option>
+                </select>
+              </div>
+              
+              <div class="form-action-row">
+                <button type="submit" class="btn btn-primary" id="shipping-submit-btn">Continue to Payment</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 2: Payment Form (with interactive animated Card) -->
+          <div class="checkout-step-panel" id="checkout-step-2">
+            <h3>Secure Credit Card Payment</h3>
+            
+            <!-- Animated Credit Card Preview -->
+            <div class="credit-card-preview-container">
+              <div class="credit-card-model" id="credit-card-card">
+                <!-- Front Side -->
+                <div class="card-side card-front">
+                  <div class="card-chip"></div>
+                  <div class="card-logo-visa">VISA</div>
+                  <div class="card-number-display" id="card-num-preview">•••• •••• •••• ••••</div>
+                  <div class="card-holder-row">
+                    <div>
+                      <span class="card-sub-label">CARD HOLDER</span>
+                      <span class="card-holder-name" id="card-holder-preview">YOUR NAME HERE</span>
+                    </div>
+                    <div>
+                      <span class="card-sub-label">EXPIRES</span>
+                      <span class="card-expiry-val" id="card-expiry-preview">MM/YY</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Back Side -->
+                <div class="card-side card-back">
+                  <div class="card-magnetic-strip"></div>
+                  <div class="card-signature-area">
+                    <span class="cvv-display" id="card-cvv-preview">•••</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="payment-form" class="checkout-form-grid" onsubmit="event.preventDefault();">
+              <div class="form-field full">
+                <label for="card-holder" class="form-label">Cardholder Name</label>
+                <input type="text" id="card-holder" class="checkout-input" placeholder="e.g. John Doe" required>
+              </div>
+              <div class="form-field full">
+                <label for="card-number" class="form-label">Card Number</label>
+                <input type="text" id="card-number" class="checkout-input" placeholder="4111 2222 3333 4444" maxlength="19" required>
+              </div>
+              <div class="form-field half">
+                <label for="card-expiry" class="form-label">Expiration Date</label>
+                <input type="text" id="card-expiry" class="checkout-input" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="form-field half">
+                <label for="card-cvv" class="form-label">CVV</label>
+                <input type="password" id="card-cvv" class="checkout-input" placeholder="•••" maxlength="3" required>
+              </div>
+              
+              <div class="form-action-row">
+                <button type="button" class="btn btn-secondary" id="payment-back-btn">Back to Shipping</button>
+                <button type="submit" class="btn btn-primary" id="payment-submit-btn">Pay & Place Order</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 3: Success Confirmation Screen -->
+          <div class="checkout-step-panel success-panel" id="checkout-step-3">
+            <div class="success-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" class="success-checkmark-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3>ORDER PLACED SUCCESSFULLY!</h3>
+            <p class="success-desc">Thank you for shopping at Jersey Junction. Your order has been placed. We sent an order confirmation and tracked delivery link to your email.</p>
+            
+            <div class="order-details-summary-box">
+              <p><strong>Order ID:</strong> <span id="confirmed-order-id">#RK-79283</span></p>
+              <p><strong>Estimated Delivery:</strong> 3-5 Working Days</p>
+            </div>
+            
+            <button class="btn btn-primary" id="success-close-btn">Return to Catalog</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Floating Glass Bottom Navigation for Mobile -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="#" class="mobile-nav-link active">
+      <svg class="mobile-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#shop" class="mobile-nav-link">
+      <svg class="mobile-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      <span>Shop</span>
+    </a>
+    <a href="#customizer" class="mobile-nav-link">
+      <svg class="mobile-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+      <span>Customize</span>
+    </a>
+    <a href="#about" class="mobile-nav-link">
+      <svg class="mobile-nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span>Story</span>
+    </a>
+  </nav>
+
+</body>
+</html>
